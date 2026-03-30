@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ CYBER GUI ULTIMATE 3D ⚡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0d0d1a;
+            font-family: 'Courier New', monospace;
+            color: #c0c0c0;
+            min-height: 100vh;
+        }
+        
+        /* Header 3D */
+        .cyber-header {
+            background: #1a1a2e;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #ffd700;
+            box-shadow: 0 0 20px rgba(255,215,0,0.3);
+            margin-bottom: 20px;
+        }
+        
+        .cyber-header h1 {
+            font-size: 2rem;
+            color: #ffd700;
+            text-shadow: 0 0 10px #ffd700;
+            letter-spacing: 2px;
+        }
+        
+        .cyber-header p {
+            color: #c0c0c0;
+            margin-top: 10px;
+        }
+        
+        /* Target Input */
+        .target-input {
+            background: #1a1a2e;
+            border: 1px solid #ffd700;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .target-input input {
+            flex: 1;
+            padding: 12px;
+            background: #0d0d1a;
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            font-family: monospace;
+            font-size: 14px;
+            border-radius: 5px;
+        }
+        
+        .target-input button {
+            padding: 12px 24px;
+            background: #ffd700;
+            color: #0d0d1a;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .target-input button:hover {
+            background: #ffaa00;
+            transform: scale(1.02);
+        }
+        
+        /* Buttons Grid */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            padding: 0 20px;
+            margin-bottom: 20px;
+        }
+        
+        .cyber-btn {
+            padding: 12px;
+            background: #1a1a2e;
+            border: 1px solid;
+            font-family: monospace;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 5px;
+        }
+        
+        .cyber-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 0 20px;
+            border-bottom: 1px solid #ffd700;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background: #1a1a2e;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .tab.active {
+            background: #ffd700;
+            color: #0d0d1a;
+        }
+        
+        .tab:hover:not(.active) {
+            background: #2a2a3e;
+        }
+        
+        /* Results Area */
+        .results {
+            background: #0f0f1f;
+            border: 1px solid #ffd700;
+            border-radius: 8px;
+            margin: 20px;
+            padding: 20px;
+            min-height: 400px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .results h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ffd700;
+            padding-bottom: 5px;
+        }
+        
+        .loading {
+            color: #ffaa00;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        /* Status Bar */
+        .status-bar {
+            background: #1a1a2e;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #ffd700;
+            margin-top: 20px;
+        }
+        
+        .social {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .social a {
+            color: #ffd700;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0d0d1a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #ffd700;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-header">
+        <h1>⚡ CYBER GUI ULTIMATE 3D ⚡</h1>
+        <p>Advanced Web Security Analyzer - Professional Edition</p>
+    </div>
+    
+    <div class="target-input">
+        <input type="text" id="targetUrl" placeholder="🌐 TARGET URL (مثال: https://example.com)">
+        <button onclick="startScan()">🔍 SCAN</button>
+    </div>
+    
+    <div class="buttons-grid" id="buttonsGrid"></div>
+    
+    <div class="tabs" id="tabs"></div>
+    
+    <div class="results" id="results">
+        <h3>📡 CONSOLE</h3>
+        <div id="output">[ SYSTEM READY ]\nأدخل رابط الهدف وابدأ الفحص...</div>
+    </div>
+    
+    <div class="status-bar">
+        <span id="status">🟢 SYSTEM ARMED AND READY</span>
+        <span id="timestamp"></span>
+    </div>
+    
+    <div class="social">
+        <a href="https://instagram.com/z1.alx_0" target="_blank">📱 Instagram</a>
+        <a href="https://tiktok.com/@z1.alx_0" target="_blank">🎵 TikTok</a>
+        <a href="https://t.me/z1alx_0" target="_blank">📨 Telegram</a>
+    </div>
+    
+    <footer>
+        ⚠️ للأغراض التعليمية فقط | Z1x Cyber AI
+    </footer>
+    
+    <script>
+        // الأزرار كما في النسخة الأصلية
+        const buttons = [
+            { text: "🔍 SCAN", color: "#ffd700", action: "scan" },
+            { text: "💥 SQL INJECT", color: "#c0c0c0", action: "sql" },
+            { text: "⚔️ BRUTE FORCE", color: "#ffd700", action: "brute" },
+            { text: "🌐 FULL PORT SCAN", color: "#c0c0c0", action: "fullPort" },
+            { text: "📡 MASS SCAN", color: "#ffd700", action: "mass" },
+            { text: "💾 DUMP", color: "#ff66cc", action: "dump" },
+            { text: "💀 DDoS", color: "#ff0000", action: "ddos" },
+            { text: "💾 SAVE", color: "#c0c0c0", action: "save" },
+            { text: "📄 PDF", color: "#ffd700", action: "pdf" }
+        ];
+        
+        // التبويبات
+        const tabs = [
+            "📋 TARGET INFO",
+            "🔌 OPEN PORTS",
+            "🛡️ SECURITY HEADERS",
+            "⚠️ VULNERABILITIES",
+            "💾 SQL DATABASES",
+            "⚔️ BRUTE FORCE RESULTS",
+            "📊 COMPLETE REPORT"
+        ];
+        
+        let currentTab = 0;
+        let currentTarget = "";
+        let scanData = {};
+        
+        function updateTimestamp() {
+            const now = new Date();
+            document.getElementById('timestamp').innerText = now.toLocaleString();
+        }
+        setInterval(updateTimestamp, 1000);
+        updateTimestamp();
+        
+        function appendOutput(text, isError = false) {
+            const output = document.getElementById('output');
+            const color = isError ? '#ff5555' : '#00ff00';
+            output.innerHTML += `<span style="color: ${color}">${text}</span>\n`;
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        function clearOutput() {
+            document.getElementById('output').innerHTML = '';
+        }
+        
+        function setStatus(text, color = '#00ff00') {
+            document.getElementById('status').innerHTML = text;
+            document.getElementById('status').style.color = color;
+        }
+        
+        function setLoading(loading) {
+            if (loading) {
+                document.getElementById('output').innerHTML = '<div class="loading">⚡ PROCESSING...\n</div>';
+            }
+        }
+        
+        async function apiCall(endpoint, data) {
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                return await response.json();
+            } catch (error) {
+                appendOutput(`❌ ERROR: ${error.message}`, true);
+                return null;
+            }
+        }
+        
+        async function startScan() {
+            const url = document.getElementById('targetUrl').value;
+            if (!url) {
+                appendOutput('⚠️ TARGET URL REQUIRED', true);
+                return;
+            }
+            currentTarget = url;
+            clearOutput();
+            setLoading(true);
+            setStatus("⚡ INITIATING RECONNAISSANCE...", "#ffd700");
+            appendOutput(`[+] SCANNING: ${url}`);
+            
+            const result = await apiCall('/api/scan', { url });
+            setLoading(false);
+            
+            if (result) {
+                scanData = result;
+                appendOutput(`✅ TARGET: ${result.domain || url}`);
+                appendOutput(`📍 IP ADDRESS: ${result.ip || 'UNKNOWN'}`);
+                if (result.ports) {
+                    appendOutput(`🔌 OPEN PORTS: ${result.ports.join(', ')}`);
+                }
+                setStatus("✅ RECONNAISSANCE COMPLETE", "#00ff00");
+                updateTab(currentTab);
+            } else {
+                setStatus("❌ SCAN FAILED", "#ff0000");
+            }
+        }
+        
+        async function scanAction(action) {
+            const url = document.getElementById('targetUrl').value;
+            if (!url) {
+                appendOutput('⚠️ TARGET URL REQUIRED', true);
+                return;
+            }
+            clearOutput();
+            setLoading(true);
+            setStatus(`⚡ EXECUTING ${action.toUpperCase()}...`, "#ffd700");
+            appendOutput(`[+] ${action.toUpperCase()} on: ${url}`);
+            
+            const result = await apiCall(`/api/${action}`, { url });
+            setLoading(false);
+            
+            if (result) {
+                appendOutput(JSON.stringify(result, null, 2));
+                setStatus("✅ OPERATION COMPLETE", "#00ff00");
+            } else {
+                setStatus("❌ OPERATION FAILED", "#ff0000");
+            }
+        }
+        
+        function updateTab(index) {
+            currentTab = index;
+            const tabNames = tabs;
+            const output = document.getElementById('output');
+            
+            if (index === 0) {
+                output.innerHTML = `<h3>📋 TARGET INFO</h3>\n`;
+                output.innerHTML += `URL: ${currentTarget || 'N/A'}\n`;
+                output.innerHTML += `DOMAIN: ${scanData.domain || 'N/A'}\n`;
+                output.innerHTML += `IP: ${scanData.ip || 'N/A'}\n`;
+            } else if (index === 1) {
+                output.innerHTML = `<h3>🔌 OPEN PORTS</h3>\n`;
+                if (scanData.ports && scanData.ports.length) {
+                    scanData.ports.forEach(port => {
+                        output.innerHTML += `✅ PORT ${port}: ${getServiceName(port)}\n`;
+                    });
+                } else {
+                    output.innerHTML += `🔒 NO OPEN PORTS DETECTED\n`;
+                }
+            } else if (index === 2) {
+                output.innerHTML = `<h3>🛡️ SECURITY HEADERS</h3>\n`;
+                if (scanData.headers) {
+                    for (const [key, value] of Object.entries(scanData.headers)) {
+                        output.innerHTML += `✅ ${key}: ${value.substring(0, 50)}\n`;
+                    }
+                } else {
+                    output.innerHTML += `⚠️ NO HEADER DATA AVAILABLE\n`;
+                }
+            } else if (index === 6) {
+                output.innerHTML = `<h3>📊 COMPLETE REPORT</h3>\n`;
+                output.innerHTML += `SCAN TIME: ${new Date().toLocaleString()}\n`;
+                output.innerHTML += `TARGET: ${currentTarget}\n`;
+                output.innerHTML += `DOMAIN: ${scanData.domain || 'N/A'}\n`;
+                output.innerHTML += `IP: ${scanData.ip || 'N/A'}\n`;
+                output.innerHTML += `\nOPEN PORTS:\n`;
+                if (scanData.ports && scanData.ports.length) {
+                    scanData.ports.forEach(port => {
+                        output.innerHTML += `  - PORT ${port}: ${getServiceName(port)}\n`;
+                    });
+                }
+            } else {
+                output.innerHTML = `<h3>${tabNames[index]}</h3>\n⚠️ MODULE IN DEVELOPMENT\n`;
+            }
+        }
+        
+        function getServiceName(port) {
+            const services = {
+                21: "FTP", 22: "SSH", 23: "TELNET", 25: "SMTP", 53: "DNS",
+                80: "HTTP", 110: "POP3", 135: "RPC", 139: "NETBIOS", 143: "IMAP",
+                443: "HTTPS", 445: "SMB", 993: "IMAPS", 995: "POP3S",
+                1723: "PPTP", 3306: "MYSQL", 3389: "RDP", 5900: "VNC", 
+                8080: "HTTP-ALT", 8443: "HTTPS-ALT"
+            };
+            return services[port] || "UNKNOWN";
+        }
+        
+        // بناء الأزرار
+        const buttonsGrid = document.getElementById('buttonsGrid');
+        buttons.forEach(btn => {
+            const button = document.createElement('button');
+            button.className = 'cyber-btn';
+            button.textContent = btn.text;
+            button.style.borderColor = btn.color;
+            button.style.color = btn.color;
+            button.onclick = () => scanAction(btn.action);
+            buttonsGrid.appendChild(button);
+        });
+        
+        // بناء التبويبات
+        const tabsContainer = document.getElementById('tabs');
+        tabs.forEach((tab, index) => {
+            const tabEl = document.createElement('div');
+            tabEl.className = 'tab';
+            tabEl.textContent = tab;
+            tabEl.onclick = () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tabEl.classList.add('active');
+                updateTab(index);
+            };
+            if (index === 0) tabEl.classList.add('active');
+            tabsContainer.appendChild(tabEl);
+        });
+    </script>
+</body>
+</html>
